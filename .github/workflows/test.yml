@@ -1,0 +1,16 @@
+name: Test
+
+on:
+  pull_request:
+
+jobs:
+  node-status-tools:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test with dash
+        run: sh test/node_status_tools_test.sh
+
+      - name: Test with busybox ash
+        run: docker run --rm -v "$PWD:/w" -w /w alpine:3 sh -c 'apk add -q jq curl && sh test/node_status_tools_test.sh'
